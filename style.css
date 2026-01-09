@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #020617;
+  color: #e5e7eb;
+  overflow: hidden;
+}
+
+input {
+  display: none;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  width: 600%;
+  height: 100%;
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  width: 100vw;
+  padding: 80px;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: #a5b4fc;
+  margin-bottom: 40px;
+}
+
+.center {
+  font-size: 1.4rem;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 40px;
+}
+
+.box {
+  background: #020617;
+  border: 1px solid #1e293b;
+  padding: 30px;
+  border-radius: 18px;
+}
+
+.flow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 2rem;
+  margin: 40px 0;
+}
+
+.flow span {
+  background: #1e40af;
+  padding: 14px 22px;
+  border-radius: 14px;
+}
+
+ul {
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+  margin-left: 40px;
+}
+
+.alert {
+  margin-top: 30px;
+  font-size: 1.2rem;
+  background: #1e293b;
+  padding: 18px 24px;
+  border-left: 6px solid #818cf8;
+  border-radius: 10px;
+}
+
+.nav {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.nav label {
+  width: 14px;
+  height: 14px;
+  background: #334155;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#p1:checked ~ .container .slides { transform: translateX(0); }
+#p2:checked ~ .container .slides { transform: translateX(-100vw); }
+#p3:checked ~ .container .slides { transform: translateX(-200vw); }
+#p4:checked ~ .container .slides { transform: translateX(-300vw); }
+#p5:checked ~ .container .slides { transform: translateX(-400vw); }
+#p6:checked ~ .container .slides { transform: translateX(-500vw); }
+
+#p1:checked ~ .container .nav label[for="p1"],
+#p2:checked ~ .container .nav label[for="p2"],
+#p3:checked ~ .container .nav label[for="p3"],
+#p4:checked ~ .container .nav label[for="p4"],
+#p5:checked ~ .container .nav label[for="p5"],
+#p6:checked ~ .container .nav label[for="p6"] {
+  background: #818cf8;
+}

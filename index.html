@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PLS-DA – Classificação Multivariada</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CONTROLES -->
+<input type="radio" name="slide" id="p1" checked>
+<input type="radio" name="slide" id="p2">
+<input type="radio" name="slide" id="p3">
+<input type="radio" name="slide" id="p4">
+<input type="radio" name="slide" id="p5">
+<input type="radio" name="slide" id="p6">
+
+<div class="container">
+  <div class="slides">
+
+    <!-- SLIDE 1 -->
+    <section class="slide">
+      <h1>PLS-DA</h1>
+      <h2>Análise Discriminante por Mínimos Quadrados Parciais</h2>
+      <p class="center">
+        O <strong>PLS-DA</strong> é uma adaptação do PLS para
+        <strong>problemas de classificação</strong>, onde o objetivo
+        é discriminar amostras em classes conhecidas.
+      </p>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <h1>Ideia Central</h1>
+      <h2>PLS aplicado à classificação</h2>
+
+      <div class="grid">
+        <div class="box">
+          <h3>📊 X</h3>
+          <p>Espectros, imagens, cromatogramas</p>
+          <p>Dados multivariados</p>
+        </div>
+
+        <div class="box">
+          <h3>🎯 Y</h3>
+          <p>Classes codificadas numericamente</p>
+          <p>Variáveis dummy / one-hot</p>
+        </div>
+      </div>
+
+      <p class="alert">
+        O PLS-DA encontra componentes que maximizam a separação entre classes
+      </p>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <h1>Codificação das Classes</h1>
+      <h2>Transformando categorias em números</h2>
+
+      <ul>
+        <li>Binário: Classe A = 1, Classe B = 0</li>
+        <li>Multiclasse: codificação one-hot</li>
+        <li>Ex.: 3 classes → [1 0 0], [0 1 0], [0 0 1]</li>
+      </ul>
+
+      <div class="flow">
+        <span>X</span><span>→</span><span>LVs</span><span>→</span><span>Y<sub>dummy</sub></span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <h1>Scores PLS-DA</h1>
+      <h2>Separação visual das classes</h2>
+
+      <p class="center">
+        No espaço de scores (LV1 × LV2), as amostras de cada classe
+        tendem a formar <strong>agrupamentos distintos</strong>.
+      </p>
+
+      <div class="box">
+        <p>✔ Classes bem separadas → bom poder discriminante</p>
+        <p>⚠ Sobreposição → classes semelhantes ou poucas LVs</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <h1>Classificação de Novas Amostras</h1>
+      <h2>Decisão de classe</h2>
+
+      <ul>
+        <li>O modelo gera Y<sub>pred</sub> contínuo</li>
+        <li>Binário: limiar (ex.: 0.5)</li>
+        <li>Multiclasse: maior valor predito</li>
+        <li>Alternativa: distância no espaço de scores</li>
+      </ul>
+
+      <p class="alert">
+        PLS-DA pode ser usado também como redução dimensional
+        antes de outros classificadores
+      </p>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <h1>Validação e Cuidados</h1>
+      <h2>Evitar sobreajuste</h2>
+
+      <div class="grid">
+        <div class="box">
+          <strong>Métricas</strong>
+          <p>Acurácia</p>
+          <p>Sensibilidade / Especificidade</p>
+          <p>Matriz de confusão</p>
+        </div>
+
+        <div class="box">
+          <strong>Boas práticas</strong>
+          <p>Validação cruzada estratificada</p>
+          <p>Conjunto de teste externo</p>
+          <p>Poucas LVs bem escolhidas</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- NAVEGAÇÃO -->
+  <div class="nav">
+    <label for="p1"></label>
+    <label for="p2"></label>
+    <label for="p3"></label>
+    <label for="p4"></label>
+    <label for="p5"></label>
+    <label for="p6"></label>
+  </div>
+</div>
+
+</body>
+</html>
